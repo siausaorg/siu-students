@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1622">
+<meta name="color-scheme" content="dark">
+<title>سجل تدريب الطلاب — SIU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1622;--panel:#132234;--panel2:#16283b;--elev:#1b3044;--border:#25405a;--soft:#1e3348;--text:#e7eef5;--dim:#9db2c6;--faint:#6d8199;--accent:#2fb8c6;--accent-soft:#1a4d55;--ok:#3ddc97;--ok-bg:#0f2e26;--warn:#f5b942;--warn-bg:#3a2c0e;--bad:#f36565;--bad-bg:#3a1616;--neutral:#7c93aa;--neutral-bg:#1c2f3f;--mono:'JetBrains Mono',Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;font-size:15px;line-height:1.6;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.app{max-width:860px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 0 48px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:800;font-family:var(--mono);flex:none}
+h1{margin:0;font-size:20px;font-weight:800}.top p{margin:0;color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--soft);border-radius:12px;padding:5px;margin-bottom:16px}
+.tab{flex:1;border:0;background:none;color:var(--dim);font:inherit;font-weight:700;padding:10px 8px;border-radius:9px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tab.on{background:var(--accent-soft);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--soft);border-radius:14px;padding:18px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:17px;font-weight:800}.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.f{flex:1 1 220px;min-width:0;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:5px;font-weight:700}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,184,198,.18)}
+textarea{min-height:88px;resize:vertical}
+.btn{border:1px solid var(--border);background:var(--elev);color:var(--text);font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#06222a}
+.btn.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.btn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.btn.sm{padding:6px 11px;font-size:13px}.btn[disabled]{opacity:.5;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{border-color:var(--accent)}.tab:hover{color:var(--text)}}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid}
+.b-pending{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}.b-approved{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.b-rejected,.b-revoked{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}.b-cancelled{background:var(--neutral-bg);color:var(--neutral);border-color:var(--neutral)}
+.dev-box{border:1px solid var(--border);border-radius:10px;max-height:300px;overflow:auto;background:var(--bg)}
+.dev-tools{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.dev-tools input{flex:1 1 160px}
+.dev{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid var(--soft);cursor:pointer}.dev:last-child{border:0}
+.dev input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.dev .n{font-weight:600;font-size:14px}.dev .m{color:var(--faint);font-size:12px;font-family:var(--mono)}
+.cnt{color:var(--accent);font-family:var(--mono);font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}.kv div{background:var(--panel2);border:1px solid var(--soft);border-radius:10px;padding:10px 12px}.kv small{display:block;color:var(--faint);font-size:12px}.kv b{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{background:var(--neutral-bg);border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:12.5px;color:var(--dim)}
+.item{background:var(--panel2);border:1px solid var(--soft);border-radius:12px;padding:14px;margin-top:10px}.item .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.note{border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0}.note.w{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn)}.note.i{background:var(--accent-soft);border:1px solid var(--accent);color:#bff1f6}.note.e{background:var(--bad-bg);border:1px solid var(--bad);color:var(--bad)}
+.code{font-family:var(--mono);font-size:30px;letter-spacing:6px;font-weight:700;color:var(--accent);background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:14px;text-align:center;user-select:all;margin:12px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--soft);border-radius:10px;padding:12px;margin:6px 0 14px;cursor:pointer}.agree input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--accent)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;background:var(--elev);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;font-weight:700;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.23,1,.32,1);z-index:20}
+.toast.show{opacity:1;transform:none}.toast.err{border-color:var(--bad);color:#ffd2d2}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:start;white-space:nowrap}.tbl th{color:var(--faint);font-size:12px}.scroll{overflow-x:auto;border:1px solid var(--soft);border-radius:10px}
+.hide{display:none!important}.sp{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mt{margin-top:12px}
+a.lnk{color:var(--faint);font-size:12.5px;text-decoration:none;border-bottom:1px dotted var(--faint)}
+@media(prefers-reduced-motion:reduce){.btn,.toast{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="mark">SIU</div><div><h1>سجل تدريب الطلاب</h1><p>وحدة الأمراض المعدية الخاصة والمناعة · King Abdulaziz University</p></div></div>
+  <div id="cfgwarn" class="note e hide">لم يتم ربط الصفحة بالخادم بعد. ضع رابط Google Script في المتغير <b>API_URL</b> داخل الملف.</div>
+  <div id="view"></div>
+  <div style="text-align:center;margin-top:24px"><a class="lnk" href="#admin" id="adminlink">دخول المسؤول</a></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script>
+/* ===== الإعداد ===== */
+const API_URL = (window.SIU_CONFIG && window.SIU_CONFIG.API_URL) || '';   // يُقرأ من ملف config.js
+const PROGRAMS = ['بكالوريوس','امتياز','ماجستير','دكتوراه','تدريب صيفي / تعاوني','باحث / أخرى'];
+// [sn, name, lab, location]
+const DEVICES = [[1,"FREEZER LABTECH LLF-404SR","SIU","Room 2/112 Main Area"],[2,"FREEZER SAMSUNG RR35H6110WWA","SIU","Room 2/112 Main Area"],[3,"FRIDGE & FREEZER Liebherr Premium","SIU","Room 2/112 Main Area"],[4,"bio-plex magpix / Multiplex reader","SIU","Room 2/112 Main Area"],[5,"Liebherr Premium FRIDGE & FREEZER","SIU","Room 2/112 Main Area"],[6,"Freezer SAMSUNG RZ28H6150WWA","SIU","Room 2/112 Main Area"],[7,"Freezer  SAMSUNG RZ28H6150WWA","SIU","Room 2/112 Main Area"],[8,"Freezer Panasonic MDF-U54V-PR","SIU","Room 2/112 Main Area"],[9,"Fridge EVERmed BLCRF290","SIU","Room 2/112 Main Area"],[10,"Freezer SAMSUNG RZ28H6150WWA","SIU","Room 2/112 Main Area"],[11,"Freez Drying/ CHRIST DELTA1-24LSC","SIU","Room 2/112 Main Area"],[12,"Refrigerated Centerfuge/ HITACHI CR22GIII","SIU","Room 2/112 Main Area"],[13,"AutoMic- i600 / antibacterial resistance","SIU","Room 2/112 Main Area"],[14,"Autof ms1000 / bacterial idintification","SIU","Room 2/112 Main Area"],[15,"safety cabinet","SIU","Room 2/112 Main Area"],[16,"Safety Cabinet/ LABTECH HEPA","SIU","Room 2/112 Main Area"],[17,"Incubator/ LABTECH LIB-150M","SIU","Room 2/112 Main Area"],[18,"Freezer SAMSUNG RZ28H6150WWA","SIU","Room 2/112 Main Area"],[19,"Safety Cabinet/ LABTECH CO.LTD","SIU","Room 2/112 Main Area"],[20,"Vortex Mixer","SIU","Room 2/112 Main Area"],[21,"PowerPac Basic gyl electrophorasis","SIU","Room 2/112 Main Area"],[22,"Experion gyl electrophorasis attachment","SIU","Room 2/112 Main Area"],[23,"Thermolyne hot tempreture surface","SIU","Room 2/112 Main Area"],[24,"Centerifuge","SIU","Room 2/112 Main Area"],[25,"PH/M/Temp. meter /Denver instrument","SIU","Room 2/112 Main Area"],[26,"water Bath","SIU","Room 2/112 Main Area"],[27,"Waterbath LABTECH lwb-111d","SIU","Room 2/112 Main Area"],[28,"blood tube rotator","SIU","Room 2/112 Main Area"],[29,"Puls gyl Biorad/chef-DR||| System","SIU","Room 2/112 Main Area"],[30,"Refrigerator LIBHERR","SIU","Room 2/112 Main Area"],[31,"Shaking Incubator","SIU","Room 2/112 Main Area"],[32,"Refregated water bath","SIU","Room 2/112 Main Area"],[33,"NIPPON GENETICS gyl documentation system","SIU","Room 2/112 Main Area"],[34,"G-BOX Gyl Documentation system","SIU","Room 2/112 Main Area"],[35,"Syngene gel documentation system","SIU","Room 2/112 Main Area"],[36,"Microwave","SIU","Room 2/112 Main Area"],[37,"BioRad Power Pac Basic/ gyl electrophorasis","SIU","Room 2/112 Main Area"],[38,"PowerPac Basic/ gyl electrophorasis","SIU","Room 2/112 Main Area"],[39,"PowerPac Basic/ gyl electrophorasis","SIU","Room 2/112 Main Area"],[40,"PowerPac Basic/ gyl electrophorasis","SIU","Room 2/112 Main Area"],[41,"Plate wash station/ BIORAD BIO-PLEXPRO","SIU","Room 2/112 Main Area"],[42,"ELx800 automated microplate reader","SIU","Room 2/112 PCR Research"],[43,"BioSpec-nano drop","SIU","Room 2/112 PCR Research"],[44,"ADAM Balance","SIU","Room 2/112 PCR Research"],[45,"Genesys 10s spectrophotometer","SIU","Room 2/112 PCR Research"],[46,"ELx50 biolisa washer","SIU","Room 2/112 PCR Research"],[47,"Freezer Sanyo mpr-414f","SIU","Room 2/112 ELISA"],[48,"Anaerobic champer","SIU","Room 2/112 ELISA"],[49,"Biological safety cabinet","SIU","Room 2/112 ELISA"],[50,"Davinci Quatro Ag-Ab-Hormone detection","SIU","Room 2/112 ELISA"],[51,"Incubator","SIU","Room 2/112 ELISA"],[52,"Water Bath","SIU","Room 2/112 ELISA"],[53,"Mini Vidas/ Quantitative,qualitative tumer markers Ag Ab antibodies","SIU","Room 2/112 ELISA"],[54,"Freezer SAMSUNG RZ28H6150WWA","SIU","Room 2/112 Mycology"],[55,"Fridge Samsung RR35H6110WW","SIU","Room 2/112 Mycology"],[56,"Shaking Incubator","SIU","Room 2/112 Mycology"],[57,"Shaking Incubator","SIU","Room 2/112 Mycology"],[58,"ثلاجة Samsung RR35H6110WW","SIU","Room 2/112 Mycology"],[59,"NU-NR797 Negative Pressure/ Safety Cabinet","SIU","Room 2/112 Mycology"],[60,"Micro Spin","SIU","Room 2/112 Mycology"],[61,"Vortex mixer","SIU","Room 2/112 Mycology"],[62,"Balance ADAM PW 254","SIU","Room 2/112 Mycology"],[63,"Micro table-top Centerfuge","SIU","Room 2/112 Mycology"],[64,"Incubator","SIU","Room 2/112 Mycology"],[65,"Vortex mixer","SIU","Room 2/112 Mycology"],[66,"Nikon Microscope Attachment","SIU","Room 2/112 Mycology"],[67,"Nikon Microscope Attachment","SIU","Room 2/112 Mycology"],[68,"Fridge Samsung RR35H6110WW","SIU","Room 2/112 Parasitology"],[69,"Samsung Fridge","SIU","Room 2/112 Parasitology"],[70,"Freezer xper","SIU","Room 2/112 Parasitology"],[71,"Labnet Fume hood","SIU","Room 2/112 Parasitology"],[72,"Heater slide warmer","SIU","Room 2/112 Parasitology"],[73,"Refrigerator hair freezer","SIU","Room 2/112 Parasitology"],[74,"Safety cabinet","SIU","Room 2/112 Parasitology"],[75,"Microscope Olympus CH20BIMF200","SIU","Room 2/112 Parasitology"],[76,"Microscope Attachment","SIU","Room 2/112 Parasitology"],[77,"Microscope/ NIKON ECLIPSE 90i","SIU","Room 2/112 Parasitology"],[78,"Hot plate stirrer","SIU","Room 2/112 Parasitology"],[79,"Water Bath","SIU","Room 2/112 Parasitology"],[80,"Centerifuge 5702R","SIU","Room 2/112 Parasitology"],[81,"Microspin12","SIU","Room 2/112 Parasitology"],[82,"Vortex","SIU","Room 2/112 Parasitology"],[83,"PowerPac Basic gyl electrophorasis","SIU","Room 2/112 Parasitology"],[84,"Mini Spin Centerfuge","SIU","Room 2/112 Microbiology"],[85,"Colony Counter","SIU","Room 2/112 Microbiology"],[86,"Mini Spin Centerfuge DRAWELL","SIU","Room 2/112 Microbiology"],[87,"VITEK 2 compact Microbial idintification","SIU","Room 2/112 Microbiology"],[88,"UPS","SIU","Room 2/112 Microbiology"],[89,"UPS","SIU","Room 2/112 Microbiology"],[90,"Eppendorf MINI SPIN","SIU","Room 2/112 Microbiology"],[91,"Incubator","SIU","Room 2/112 Microbiology"],[92,"Vortex","SIU","Room 2/112 Microbiology"],[93,"Biohazard Safety Cabinet II-A2","SIU","Room 2/112 Microbiology"],[94,"Vitek MS Microbial Idintification","SIU","Room 2/112 Microbiology"],[95,"Safety Cabinet /LOGIC LABCONCO","SIU","Room 2/112 Microbiology"],[96,"Microscope OLYMPUS bx61","SIU","Room 2/112 Level 2"],[97,"Centerfuge EPPENDORF 5702","SIU","Room 2/112 Level 2"],[98,"Microscope/ NIKON eclipse ti-e","SIU","Room 2/112 Level 2"],[99,"microscope Attachment Ergonomic controller Nikon TI-ERGC","SIU","Room 2/112 Level 2"],[100,"microscope Attachment NIKON TI-RCP","SIU","Room 2/112 Level 2"],[101,"Nikon Microscope Attachment","SIU","Room 2/112 Level 2"],[102,"microscope Attachment NIKON TI-S-CON","SIU","Room 2/112 Level 2"],[103,"microscope attachment NIKON TI-PS100W","SIU","Room 2/112 Level 2"],[104,"balance/ Adam AAA","SIU","Room 2/112 Level 2"],[105,"microscope Olympus CH20BIMF200","SIU","Room 2/112 Level 2"],[106,"Galaxy14s New Brunswick Co2 incubator","SIU","Room 2/112 Level 2"],[107,"جهاز حمام مائي LABTECH lwb-111d","SIU","Room 2/112 Level 2"],[108,"Thermo mixer","SIU","Room 2/112 Level 2"],[109,"centerfuge/ thermo Shandon/7400211","SIU","Room 2/112 Level 2"],[110,"shaker","SIU","Room 2/112 Level 2"],[111,"Slide Warmer surface premiere XH-2002","SIU","Room 2/112 Level 2"],[112,"Co2 Incubator  NUAIRE NU-5500E","SIU","Room 2/112 Level 2"],[113,"Co2 Incubator NUAIRE NU-5500E","SIU","Room 2/112 Level 2"],[114,"Safety Cabinet/ LABTECH LCB-1803B-A2","SIU","Room 2/112 Level 2"],[115,"Safety Cabinet/ nuaire/nu-437-400t","SIU","Room 2/112 Level 2"],[116,"incubator LABTECH LIB-150M","SIU","Room 2/112 Level 2"],[117,"incubator LABTECH LIB-150M","SIU","Room 2/112 Level 2"],[118,"CO2 Incubator","SIU","Room 2/112 Level 2"],[119,"MagNa Pure Compact /extraction","SIU","2/109 Extraction"],[120,"Extraction /tanbead","SIU","2/109 Extraction"],[121,"smart upc ups battery","SIU","2/109 Extraction"],[122,"Extraction /Bioneer","SIU","2/109 Extraction"],[123,"evermed Freezer","SIU","Tissue Culture"],[124,"GeneXpert PCR","SIU","2/109 PCR"],[125,"Panasonic ￼ freezer","SIU","Corridor"],[126,"kogene biotech PCR","SIU","2/109 PCR"],[127,"VORTIX MAXI MIX 1","SIU","2/109 Extraction"],[128,"Mini Spin","SIU","2/109 Extraction"],[129,"Biological Safety Cabinet","SIU","2/109 Extraction"],[130,"EZ2 Connect Extraction","SIU","2/109 Extraction"],[131,"Bioneer exiprep96 lite extraction","SIU","2/109 Extraction"],[132,"MixMate (PCR 96) SHAKER","SIU","2/109 Sequencing"],[133,"Thermomixer","SIU","2/109 Sequencing"],[134,"Clean View UV Cabinet (Cleaver)","SIU","2/109 Sequencing"],[135,"Vortex","SIU","2/109 Sequencing"],[136,"Centerfiuge 1.5 (mini spin)","SIU","2/109 Sequencing"],[137,"3500 Genetic Analyzer sequencing","SIU","2/109 Sequencing"],[138,"Agilent 2100 Bioanalyzer","SIU","2/109 Main Area"],[139,"Veriti Thermal Cycler","SIU","2/109 Main Area"],[140,"Covaris","SIU","2/109 Main Area"],[141,"Lab901 Tapestation pcr","SIU","2/109 Main Area"],[142,"Centrifuge 5810","SIU","2/109 Main Area"],[143,"Vacufuge Plus centerfuge","SIU","2/109 Main Area"],[144,"Centerfuge 5430R","SIU","2/109 Main Area"],[145,"TissueLyserII","SIU","2/109 Main Area"],[146,"Covaris attachment vwr","SIU","2/109 Main Area"],[147,"Vortex mixer","SIU","2/109 Main Area"],[148,"Denovix nano drop","SIU","2/109 Main Area"],[149,"The INFINITI Analyzer","SIU","2/109 Main Area"],[150,"Water Bath","SIU","2/109 Main Area"],[151,"Biotage","SIU","2/109 Main Area"],[152,"Freezer ￼","SIU","2/109 Main Area"],[153,"Freezer ￼","SIU","2/109 Main Area"],[154,"Centrifuge","SIU","2/109 Main Area"],[155,"aura PCR Cabint","SIU","2/109 Main Area"],[156,"Lab Companion pcr Cabinet","SIU","2/109 Main Area"],[157,"mettler toledo balance","SIU","2/109 Main Area"],[158,"PureLabELga Classics","SIU","Sterilization / Media Prep"],[159,"LC centrifuge 2.0","SIU","2/109 Main Area"],[160,"Vortex mixer ￼","SIU","2/112 Flow Cytometry"],[161,"BD FACSCantoll","SIU","2/112 Flow Cytometry"],[162,"Auto MACS Pro Separator","SIU","2/112 Flow Cytometry"],[163,"VorTech vortex","SIU","2/109 Main Area"],[164,"Safety cabinet ￼","SIU","2/109 Main Area"],[165,"Refrigerator Premium","SIU","2/109 Main Area"],[166,"Eppendrof AG mini spin","SIU","2/109 Main Area"],[167,"freezer Samsung","SIU","2/109 Main Area"],[168,"Refrigerator ￼","SIU","2/109 Sequencing"],[169,"Refrigerator Samsung ￼","SIU","2/109 Sequencing"],[170,"Refrigerator Samsung ￼","SIU","2/109 Sequencing"],[171,"Refrigerator rollc","SIU","2/109 Extraction"],[172,"The Applied Biosystem fast 7500RealTimePCR","SIU","2/109 PCR"],[173,"LightCycler® 480 II Real-Time PCR","SIU","2/109 PCR"],[174,"LightCycler® 2.0 Instrument PCR","SIU","2/109 PCR"],[175,"SANYO","SIU","Corridor"],[176,"SANYO","SIU","Corridor"],[177,"Panasonic ￼","SIU","Corridor"],[178,"SANYO","SIU","Corridor"],[179,"Quantstudio 12k Flex Real-Time PCR","SIU","2/109 PCR"],[180,"ultra freezer HPl line ￼","SIU","Cold Room"],[181,"refrigerator Samsung ￼","SIU","Cold Room"],[182,"refrigerator Samsung ￼","SIU","Cold Room"],[183,"refrigerator Samsung ￼","SIU","Cold Room"],[184,"Quantstudio 12k Flex Accufill System PCR","SIU","2/109 PCR"],[185,"mole96 extraction","SIU","2/109 Extraction"],[186,"Safety cabinet uv sterlizing pcr workstation","SIU","MasterMix Room"],[187,"refrigerator haier","SIU","MasterMix Room"],[188,"Vortex Mixer","SIU","MasterMix Room"],[189,"Micro Centerifuge","SIU","MasterMix Room"],[190,"Safety cabinet uv sterlizing workstation","SIU","MasterMix Room"],[191,"Biohazard Safety Cabinet ||-A2","SIU","2/112 Flow Cytometry"],[192,"Centerifuge 5702R","SIU","2/112 Flow Cytometry"],[193,"Digital water bath","SIU","2/112 Flow Cytometry"],[194,"BioTek ELx50","SIU","2/112 PCR"],[195,"BioTek elisa reader","SIU","2/112 PCR"],[196,"The Applied Biosystem 7500 FAST","SIU","2/112 PCR"],[197,"The Mastercycler® pro S","SIU","2/112 PCR"],[198,"The Mastercycler® pro S","SIU","2/112 PCR"],[199,"The Mastercycler® pro S","SIU","2/112 PCR"],[200,"Refrigerator Panasonic","SIU","2/109 PCR"],[201,"Refrigerator Liebherr","SIU","2/112 Flow Cytometry"],[202,"The Mastercycler® pro S","SIU","2/112 PCR"],[203,"iridca tc thermalcycler","SIU","2/112 PCR"],[204,"iridca tc thermalcycler","SIU","2/112 PCR"],[205,"rotor-gene. Q","SIU","2/112 PCR"],[206,"Countess","SIU","2/112 Flow Cytometry"],[207,"Safety Cabinet Class II","SIU","Tissue Culture"],[208,"olympus microscope","SIU","Tissue Culture"],[209,"Co2 Incubator","SIU","Tissue Culture"],[210,"Co2 Incubator","SIU","Tissue Culture"],[211,"Digital water bath","SIU","Tissue Culture"],[212,"Centrifuge 5702","SIU","Tissue Culture"],[213,"Anaerobic champer","SIU","Tissue Culture"],[214,"Alinity m system","SIU","2/109 PCR"],[215,"Procleix panther system","SIU","2/112 PCR"],[216,"Aquadem","SIU","Sterilization / Media Prep"],[217,"incubator","SIU","Sterilization / Media Prep"],[218,"ph meter","SIU","2/112 PCR"],[219,"soundproof boox","SIU","Sterilization / Media Prep"],[220,"Digital ultra cleaner waterbath","Immunology Unit","Sterilization / Media Prep"],[221,"sterrad nx autoclave","Immunology Unit","Sterilization / Media Prep"],[222,"Astell Autoclave","Immunology Unit","Sterilization / Media Prep"],[223,"Icemaker","Immunology Unit","Sterilization / Media Prep"],[224,"DRYER","Immunology Unit","2/109 Extraction"],[225,"Sanyo freezer","Immunology Unit","Level 3"],[226,"Sanyo freezer","Immunology Unit","Level 3"],[227,"sterilgard hood safety cabinet","Immunology Unit","Level 3"],[228,"Clifton water bath","Immunology Unit","Level 3"],[229,"Gallenkamp incubator","Immunology Unit","Level 3"],[230,"uvivatec sartorius stedim","Immunology Unit","Level 3"],[231,"intercept illuminator","Immunology Unit","Level 3"],[232,"magnetic stirrer","Immunology Unit","Level 3"],[233,"olympus microscope","Immunology Unit","Level 3"],[234,"olympus microscope attachment","Immunology Unit","Level 3"],[235,"olympus microscope attachment","Immunology Unit","Level 3"],[236,"olympus microscope attachment","Immunology Unit","Level 3"],[237,"Water Bath","Immunology Unit","Level 3"],[238,"sterilgard hood safety cabinet","Immunology Unit","Level 3"],[239,"olympus microscope","Immunology Unit","Level 3"],[240,"microwave","Immunology Unit","Level 3"],[241,"Zirbus VaCo2","Immunology Unit","Level 3"],[242,"Eppendrof centerfuge 5702","Immunology Unit","Level 3"],[243,"systec double door incubator","Immunology Unit","Level 3"],[244,"Autoclave / Sterilizer","Immunology Unit","Level 3"]];
+
+/* ===== أدوات ===== */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const devBySn = sn=>DEVICES.find(d=>d[0]===Number(sn));
+const zones = (()=>{const m={};DEVICES.forEach(d=>{const k=d[2]+'|'+d[3];(m[k]=m[k]||{lab:d[2],loc:d[3],list:[]}).list.push(d);});return Object.values(m).sort((a,b)=>a.lab.localeCompare(b.lab)||a.loc.localeCompare(b.loc,'en',{numeric:true}));})();
+const labs = [...new Set(zones.map(z=>z.lab))];
+const zoneOf = (lab,loc)=>zones.find(z=>z.lab===lab&&z.loc===loc);
+const zlabel = (lab,loc)=>lab+' · '+loc;
+const STATUS = {pending:'بانتظار الموافقة',approved:'موافق عليه',rejected:'مرفوض',cancelled:'ملغي',revoked:'أُلغيت الموافقة'};
+const today = ()=>new Date().toISOString().slice(0,10);
+function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast show'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',3200);}
+async function api(action,payload){
+  if(!API_URL) throw new Error('الصفحة غير مرتبطة بالخادم بعد');
+  let r; try{ r = await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action},payload||{}))}); }catch(e){ throw new Error('تعذّر الاتصال بالخادم. تحقق من الإنترنت.'); }
+  let j; try{ j = await r.json(); }catch(e){ throw new Error('استجابة غير صالحة من الخادم'); }
+  if(!j.ok) throw new Error(j.error||'حدث خطأ');
+  return j;
+}
+function save(k,v){try{sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k){try{return JSON.parse(sessionStorage.getItem(k));}catch(e){return null;}}
+function busy(btn,fn){return async()=>{btn.disabled=true;try{await fn();}catch(e){toast(e.message,true);}btn.disabled=false;};}
+
+/* ===== اختيار الأجهزة (مكوّن) ===== */
+function devPicker(id,zone,selected){
+  const list = zone?zone.list:[];
+  const sel = new Set((selected||[]).map(Number));
+  return `<div class="dev-tools"><input type="search" placeholder="ابحث باسم الجهاز…" oninput="devFilter('${id}',this.value)" aria-label="بحث"><button type="button" class="btn sm" onclick="devAll('${id}',true)">تحديد الكل</button><button type="button" class="btn sm" onclick="devAll('${id}',false)">مسح</button><span class="cnt" id="${id}-c">${sel.size}</span></div>
+  <div class="dev-box" id="${id}">${list.length?list.map(d=>`<label class="dev" data-t="${esc(d[1].toLowerCase())}"><input type="checkbox" value="${d[0]}"${sel.has(d[0])?' checked':''} onchange="devCount('${id}')"><span><span class="n">${esc(d[1])}</span><br><span class="m">#${d[0]}</span></span></label>`).join(''):'<div style="padding:16px;color:var(--faint)">اختر المنطقة أولاً</div>'}</div>`;
+}
+function devFilter(id,q){q=q.trim().toLowerCase();document.querySelectorAll('#'+id+' .dev').forEach(e=>e.classList.toggle('hide',!!q&&e.dataset.t.indexOf(q)<0));}
+function devAll(id,on){document.querySelectorAll('#'+id+' .dev:not(.hide) input').forEach(i=>i.checked=on);devCount(id);}
+function devCount(id){const c=$('#'+id+'-c');if(c)c.textContent=document.querySelectorAll('#'+id+' input:checked').length;}
+function devVals(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(i=>Number(i.value));}
+function zoneSelects(prefix,cur,onchange,exclude){
+  const lab = cur?cur.lab:labs[0];
+  return `<div class="row"><div class="f"><label for="${prefix}-lab">الوحدة</label><select id="${prefix}-lab" onchange="${onchange}(true)">${labs.map(l=>`<option${l===lab?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+  <div class="f"><label for="${prefix}-loc">المنطقة / الغرفة</label><select id="${prefix}-loc" onchange="${onchange}(false)"></select></div></div>`;
+}
+function fillLocs(prefix,cur,exclude){
+  const lab=$('#'+prefix+'-lab').value, sel=$('#'+prefix+'-loc');
+  const opts = zones.filter(z=>z.lab===lab && !(exclude&&exclude.lab===z.lab&&exclude.loc===z.loc));
+  sel.innerHTML = '<option value="">اختر…</option>'+opts.map(z=>`<option value="${esc(z.loc)}"${cur&&cur.loc===z.loc?' selected':''}>${esc(z.loc)} (${z.list.length} جهاز)</option>`).join('');
+}
+
+/* ===== الواجهة العامة ===== */
+let mode = 'register';
+let me = load('me'); let prof = load('prof');
+function render(){
+  const adm = location.hash==='#admin';
+  $('#adminlink').textContent = adm?'العودة لصفحة الطلاب':'دخول المسؤول'; $('#adminlink').href = adm?'#':'#admin';
+  if(adm){ return renderAdmin(); }
+  if(me&&prof) return renderHome();
+  $('#view').innerHTML = `<div class="tabs"><button class="tab${mode==='register'?' on':''}" onclick="mode='register';render()">تسجيل جديد</button><button class="tab${mode==='login'?' on':''}" onclick="mode='login';render()">دخول الطالب</button></div><div id="body"></div>`;
+  mode==='register'?renderRegister():renderLogin();
+}
+window.addEventListener('hashchange',render);
+
+function renderRegister(){
+  $('#body').innerHTML = `<div class="panel"><h2>تسجيل بيانات التدريب</h2><div class="sub">سجّل مرة واحدة: مكان تدريبك، مشروعك، والأجهزة التي ستعمل عليها.</div>
+  <div class="row"><div class="f"><label for="r-name">الاسم الكامل</label><input id="r-name" autocomplete="name"></div><div class="f"><label for="r-sid">الرقم الجامعي</label><input id="r-sid" inputmode="numeric" autocomplete="off" dir="ltr"></div></div>
+  <div class="row"><div class="f"><label for="r-phone">الجوال</label><input id="r-phone" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div><div class="f"><label for="r-email">البريد الإلكتروني (اختياري — لإرسال الرمز)</label><input id="r-email" type="email" dir="ltr" autocapitalize="none"></div></div>
+  <div class="row"><div class="f"><label for="r-prog">البرنامج</label><select id="r-prog"><option value="">اختر…</option>${PROGRAMS.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div><div class="f"><label for="r-sup">المشرف / الدكتور المسؤول</label><input id="r-sup"></div></div>
+  <div class="f"><label for="r-proj">عنوان المشروع</label><input id="r-proj"></div>
+  <h2 style="margin-top:8px;font-size:15px">مكان التدريب</h2>${zoneSelects('r',null,'regZone')}
+  <label>الأجهزة التي ستعمل عليها</label><div id="r-dev">${devPicker('rd',null,[])}</div>
+  <div class="row mt"><div class="f"><label for="r-from">تاريخ البدء</label><input id="r-from" type="date" value="${today()}"></div><div class="f"><label for="r-to">تاريخ الانتهاء المتوقع</label><input id="r-to" type="date"></div></div>
+  <label class="agree"><input type="checkbox" id="r-agree"><span>أتعهد بالعمل في المنطقة وعلى الأجهزة المسجّلة فقط، وأن استخدام أي منطقة أو معمل آخر يتطلب رفع طلب والحصول على موافقة مسبقة.</span></label>
+  <button class="btn pri" id="r-go">تسجيل</button></div>`;
+  fillLocs('r'); $('#r-go').onclick = ev=>busy(ev.target,doRegister)();
+}
+function regZone(labChanged){
+  if(labChanged) fillLocs('r');
+  const z = zoneOf($('#r-lab').value,$('#r-loc').value);
+  $('#r-dev').innerHTML = devPicker('rd',z,[]);
+}
+async function doRegister(){
+  const v = id=>$('#'+id).value.trim();
+  const sidVal = v('r-sid');
+  const r = await api('register',{name:v('r-name'),sid:v('r-sid'),phone:v('r-phone'),email:v('r-email'),program:v('r-prog'),supervisor:v('r-sup'),project:v('r-proj'),lab:v('r-lab'),loc:v('r-loc'),sns:devVals('rd'),from:v('r-from'),to:v('r-to'),agree:$('#r-agree').checked});
+  $('#view').innerHTML = `<div class="panel"><h2>تم التسجيل ✓</h2><div class="sub">هذا رمز دخولك. احفظه الآن — تحتاجه لتعديل بياناتك أو رفع طلب منطقة / معمل آخر.</div><div class="code">${esc(r.code)}</div><div class="note w">الرقم الجامعي: <b dir="ltr">${esc(sidVal)}</b> — سجّل لقطة شاشة لهذا الرمز.</div><div class="sp"><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(r.code)}').then(()=>toast('تم النسخ'))">نسخ الرمز</button><button class="btn pri" id="enter">دخول إلى حسابي</button></div></div>`;
+  const sid=sidVal, code=r.code;
+  $('#enter').onclick = ev=>busy(ev.target,async()=>{await doLogin(sid,code);})();
+}
+function renderLogin(){
+  $('#body').innerHTML = `<div class="panel"><h2>دخول الطالب</h2><div class="sub">لتعديل بياناتك أو رفع طلب منطقة / معمل آخر أو متابعة طلباتك.</div>
+  <div class="row"><div class="f"><label for="l-sid">الرقم الجامعي</label><input id="l-sid" inputmode="numeric" dir="ltr"></div><div class="f"><label for="l-code">رمز الدخول</label><input id="l-code" dir="ltr" autocapitalize="characters" autocomplete="off"></div></div>
+  <button class="btn pri" id="l-go">دخول</button><div class="sub mt">نسيت الرمز؟ تواصل مع مسؤول الصيانة لإعادة إصداره.</div></div>`;
+  $('#l-go').onclick = ev=>busy(ev.target,()=>doLogin($('#l-sid').value.trim(),$('#l-code').value.trim()))();
+}
+async function doLogin(sid,code){
+  const r = await api('login',{sid,code}); me={sid,code}; prof=r; save('me',me); save('prof',prof); render();
+}
+function logout(){me=null;prof=null;save('me',null);save('prof',null);mode='login';render();}
+async function refresh(r){ prof=r; save('prof',prof); render(); }
+
+/* ===== حساب الطالب ===== */
+function renderHome(){
+  const s=prof.student, z=zoneOf(s.lab,s.loc);
+  const devs = s.sns.map(devBySn).filter(Boolean);
+  const pend = prof.requests.filter(r=>r.status==='pending').length;
+  $('#view').innerHTML = `<div class="panel"><div class="sp"><div><h2>${esc(s.name)}</h2><div class="sub" style="margin:0">${esc(s.program)} · <span dir="ltr">${esc(s.sid)}</span></div></div><button class="btn sm" onclick="logout()">خروج</button></div>
+  <div class="kv"><div><small>منطقة التدريب</small><b>${esc(zlabel(s.lab,s.loc))}</b></div><div><small>المشروع</small><b>${esc(s.project)}</b></div><div><small>المشرف</small><b>${esc(s.supervisor)}</b></div><div><small>الفترة</small><b>${esc(s.from)} ← ${esc(s.to||'مفتوحة')}</b></div></div></div>
+  <div class="panel"><div class="sp"><div><h2>أجهزتي <span class="cnt">${devs.length}</span></h2><div class="sub" style="margin:0">أجهزة منطقتك المسجّلة فقط</div></div><button class="btn sm" onclick="editMine()">تعديل</button></div><div class="chips">${devs.map(d=>`<span class="chip">${esc(d[1])}</span>`).join('')}</div><div id="edit"></div></div>
+  ${prof.access.length?`<div class="panel"><h2>صلاحيات إضافية معتمدة</h2><div class="sub">مناطق / معامل أخرى وافق عليها المسؤول (سارية حتى التاريخ المذكور)</div>${prof.access.map(a=>`<div class="item"><div class="h"><b>${esc(zlabel(a.lab,a.loc))}</b><span class="badge b-approved">سارية حتى ${esc(a.to)}</span></div><div class="chips">${a.sns.map(devBySn).filter(Boolean).map(d=>`<span class="chip">${esc(d[1])}</span>`).join('')}</div></div>`).join('')}</div>`:''}
+  <div class="panel"><div class="sp"><div><h2>طلب منطقة / معمل آخر</h2><div class="sub" style="margin:0">للعمل خارج منطقتك المسجّلة يلزم موافقة مسبقة</div></div><button class="btn pri sm" onclick="newReq()">طلب جديد</button></div><div id="reqform"></div>
+  <div class="mt">${prof.requests.length?prof.requests.map(reqCard).join(''):'<div class="sub">لا توجد طلبات.</div>'}</div></div>`;
+}
+function reqCard(r){
+  return `<div class="item"><div class="h"><div><b>${esc(zlabel(r.lab,r.loc))}</b><div class="sub" style="margin:0">${esc(r.id)} · ${esc(r.from)} ← ${esc(r.to)}</div></div><span class="badge b-${esc(r.status)}">${esc(STATUS[r.status]||r.status)}</span></div>
+  <div class="chips">${r.sns.map(devBySn).filter(Boolean).map(d=>`<span class="chip">${esc(d[1])}</span>`).join('')}</div>
+  <div class="sub mt" style="margin-bottom:0">السبب: ${esc(r.reason)}</div>${r.note?`<div class="note ${r.status==='approved'?'i':'w'}">ملاحظة المسؤول: ${esc(r.note)}${r.by?' — '+esc(r.by):''}</div>`:''}
+  ${r.status==='pending'?`<button class="btn bad sm mt" onclick="cancelReq('${esc(r.id)}',this)">إلغاء الطلب</button>`:''}</div>`;
+}
+function editMine(){
+  const s=prof.student, z=zoneOf(s.lab,s.loc);
+  $('#edit').innerHTML = `<div class="item"><div class="row"><div class="f"><label for="e-proj">عنوان المشروع</label><input id="e-proj" value="${esc(s.project)}"></div><div class="f"><label for="e-sup">المشرف</label><input id="e-sup" value="${esc(s.supervisor)}"></div></div>
+  <div class="row"><div class="f"><label for="e-phone">الجوال</label><input id="e-phone" type="tel" dir="ltr" value="${esc(s.phone)}"></div><div class="f"><label for="e-to">تاريخ الانتهاء</label><input id="e-to" type="date" value="${esc(s.to)}"></div></div>
+  ${devPicker('ed',z,s.sns)}<div class="sp mt"><button class="btn pri" id="e-go">حفظ</button><button class="btn" onclick="$('#edit').innerHTML=''">إلغاء</button></div></div>`;
+  $('#e-go').onclick = ev=>busy(ev.target,async()=>{const v=id=>$('#'+id).value.trim();const r=await api('updateMine',{sid:me.sid,code:me.code,project:v('e-proj'),supervisor:v('e-sup'),phone:v('e-phone'),to:v('e-to'),sns:devVals('ed')});toast('تم الحفظ');refresh(r);})();
+}
+function newReq(){
+  const s=prof.student; const own={lab:s.lab,loc:s.loc};
+  $('#reqform').innerHTML = `<div class="item"><div class="note i">منطقتك الحالية: <b>${esc(zlabel(s.lab,s.loc))}</b>. اختر المنطقة / المعمل الذي تريد العمل فيه والأجهزة المطلوبة. لا يُسمح بالدخول قبل الموافقة.</div>
+  ${zoneSelects('q',{lab:s.lab},'reqZone')}<div id="q-dev">${devPicker('qd',null,[])}</div>
+  <div class="row mt"><div class="f"><label for="q-from">من</label><input id="q-from" type="date" value="${today()}"></div><div class="f"><label for="q-to">إلى</label><input id="q-to" type="date"></div></div>
+  <div class="f"><label for="q-why">سبب الطلب</label><textarea id="q-why" placeholder="مثال: أحتاج جهاز PCR لإكمال المرحلة الثانية من المشروع…"></textarea></div>
+  <div class="sp"><button class="btn pri" id="q-go">إرسال الطلب</button><button class="btn" onclick="$('#reqform').innerHTML=''">إلغاء</button></div></div>`;
+  fillLocs('q',null,own); window._own=own;
+  $('#q-go').onclick = ev=>busy(ev.target,async()=>{const v=id=>$('#'+id).value.trim();const r=await api('submitRequest',{sid:me.sid,code:me.code,lab:v('q-lab'),loc:v('q-loc'),sns:devVals('qd'),from:v('q-from'),to:v('q-to'),reason:v('q-why')});toast('تم إرسال الطلب — بانتظار موافقة المسؤول');refresh(r);})();
+}
+function reqZone(labChanged){ if(labChanged) fillLocs('q',null,window._own); const z=zoneOf($('#q-lab').value,$('#q-loc').value); $('#q-dev').innerHTML=devPicker('qd',z,[]); }
+async function cancelReq(id,btn){ busy(btn,async()=>{const r=await api('cancelRequest',{sid:me.sid,code:me.code,id});toast('تم إلغاء الطلب');refresh(r);})(); }
+
+/* ===== المسؤول ===== */
+let adm = null, admTab='pending', admQ='';
+function renderAdmin(){
+  if(!adm){
+    $('#view').innerHTML = `<div class="panel"><h2>دخول المسؤول</h2><div class="sub">اعتماد طلبات المناطق / المعامل ومتابعة تسجيلات الطلاب.</div><div class="f"><label for="a-pin">رمز المسؤول</label><input id="a-pin" type="password" dir="ltr" autocomplete="off"></div><button class="btn pri" id="a-go">دخول</button></div>`;
+    $('#a-go').onclick = ev=>busy(ev.target,async()=>{const pin=$('#a-pin').value;adm=await api('adminData',{pin});adm.pin=pin;renderAdmin();})();
+    return;
+  }
+  const reqs = adm.requests, st = adm.students;
+  const pend = reqs.filter(r=>r.status==='pending');
+  const shown = admTab==='pending'?pend:admTab==='all'?reqs:null;
+  const q = admQ.trim().toLowerCase();
+  const stf = st.filter(s=>!q||[s.name,s.sid,s.project,s.supervisor,s.loc,s.lab].join(' ').toLowerCase().indexOf(q)>=0);
+  $('#view').innerHTML = `<div class="tabs"><button class="tab${admTab==='pending'?' on':''}" onclick="admTab='pending';renderAdmin()">بانتظار القرار (${pend.length})</button><button class="tab${admTab==='all'?' on':''}" onclick="admTab='all';renderAdmin()">كل الطلبات</button><button class="tab${admTab==='students'?' on':''}" onclick="admTab='students';renderAdmin()">الطلاب (${st.length})</button></div>
+  <div class="sp" style="margin-bottom:12px"><div class="f" style="margin:0;flex:1 1 100%"><input id="a-by" placeholder="اسمك (يُسجّل مع القرار)" value="${esc(localStorage.getItem('by')||'')}" onchange="try{localStorage.setItem('by',this.value)}catch(e){}"></div><div><button class="btn sm" onclick="admRefresh(this)">تحديث</button> <button class="btn sm" onclick="exportCsv()">تصدير CSV</button> <a class="btn sm" style="text-decoration:none;display:inline-block" href="${esc(adm.sheetUrl)}" target="_blank" rel="noopener">فتح الشيت</a> <button class="btn sm" onclick="adm=null;renderAdmin()">خروج</button></div></div>
+  ${shown?(shown.length?shown.map(admReq).join(''):'<div class="panel"><div class="sub" style="margin:0">لا توجد طلبات.</div></div>'):`<div class="panel"><div class="f"><input type="search" placeholder="بحث بالاسم / الرقم الجامعي / المشروع / المنطقة…" value="${esc(admQ)}" oninput="admQ=this.value;clearTimeout(admSearch.t);admSearch.t=setTimeout(admSearch,250)" id="a-q"></div><div class="scroll"><table class="tbl"><thead><tr><th>الطالب</th><th>الرقم</th><th>المنطقة</th><th>المشروع</th><th>المشرف</th><th>الأجهزة</th><th>الفترة</th><th></th></tr></thead><tbody>${stf.map(s=>`<tr><td>${esc(s.name)}</td><td dir="ltr">${esc(s.sid)}</td><td>${esc(zlabel(s.lab,s.loc))}</td><td style="white-space:normal;min-width:160px">${esc(s.project)}</td><td>${esc(s.supervisor)}</td><td>${s.sns.length}</td><td>${esc(s.from)} ← ${esc(s.to||'—')}</td><td><button class="btn sm" onclick="resetCode('${esc(s.sid)}',this)">رمز جديد</button></td></tr>`).join('')}</tbody></table></div></div>`}`;
+}
+function admSearch(){ renderAdmin(); const i=$('#a-q'); if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);} }
+async function admRefresh(btn){ busy(btn,async()=>{const pin=adm.pin;adm=await api('adminData',{pin});adm.pin=pin;renderAdmin();toast('تم التحديث');})(); }
+function overlap(r){
+  const set=new Set(r.sns); let n=0;
+  adm.students.forEach(s=>{ if(s.sid!==r.sid && s.lab===r.lab && s.loc===r.loc && s.sns.some(x=>set.has(x))) n++; });
+  adm.requests.forEach(o=>{ if(o.id!==r.id && o.sid!==r.sid && o.status==='approved' && o.lab===r.lab && o.loc===r.loc && o.sns.some(x=>set.has(x))) n++; });
+  return n;
+}
+function admReq(r){
+  const ov = r.status==='pending'?overlap(r):0;
+  return `<div class="panel"><div class="sp"><div><h2 style="font-size:16px">${esc(r.name)} <span class="sub" dir="ltr">${esc(r.sid)}</span></h2><div class="sub" style="margin:0">${esc(r.id)} · ${esc(r.created)}</div></div><span class="badge b-${esc(r.status)}">${esc(STATUS[r.status]||r.status)}</span></div>
+  <div class="kv"><div><small>المنطقة الحالية</small><b>${esc(zlabel(r.curLab,r.curLoc))}</b></div><div><small>المنطقة المطلوبة</small><b>${esc(zlabel(r.lab,r.loc))}</b></div><div><small>الفترة</small><b>${esc(r.from)} ← ${esc(r.to)}</b></div></div>
+  <div class="chips">${r.sns.map(devBySn).filter(Boolean).map(d=>`<span class="chip">${esc(d[1])}</span>`).join('')}</div>
+  <div class="sub mt" style="margin-bottom:0">السبب: ${esc(r.reason)}</div>${ov?`<div class="note w">يوجد ${ov} طالب/صلاحية أخرى على نفس الأجهزة في هذه المنطقة.</div>`:''}
+  ${r.note?`<div class="note i">${esc(r.note)}${r.by?' — '+esc(r.by):''}</div>`:''}
+  ${r.status==='pending'?`<div class="f mt" style="margin-bottom:8px"><input id="n-${esc(r.id)}" placeholder="ملاحظة (إلزامية عند الرفض)"></div><div class="sp" style="justify-content:flex-start"><button class="btn ok" onclick="decide('${esc(r.id)}','approved',this)">موافقة</button><button class="btn bad" onclick="decide('${esc(r.id)}','rejected',this)">رفض</button></div>`:''}
+  ${r.status==='approved'?`<div class="f mt" style="margin-bottom:8px"><input id="n-${esc(r.id)}" placeholder="سبب إلغاء الموافقة"></div><button class="btn bad sm" onclick="decide('${esc(r.id)}','revoked',this)">إلغاء الموافقة</button>`:''}</div>`;
+}
+function decide(id,dec,btn){ busy(btn,async()=>{const n=$('#n-'+id);await api('adminDecide',{pin:adm.pin,id,decision:dec,note:n?n.value:'',by:($('#a-by')||{}).value||''});const pin=adm.pin;adm=await api('adminData',{pin});adm.pin=pin;renderAdmin();toast('تم تسجيل القرار');})(); }
+function resetCode(sid,btn){ busy(btn,async()=>{const r=await api('adminResetCode',{pin:adm.pin,sid});prompt('الرمز الجديد للطالب — أرسله له:',r.code);})(); }
+function exportCsv(){
+  const rows=[['الرقم الجامعي','الاسم','الجوال','البرنامج','المشرف','الوحدة','المنطقة','المشروع','الأجهزة','من','إلى']].concat(adm.students.map(s=>[s.sid,s.name,s.phone,s.program,s.supervisor,s.lab,s.loc,s.project,s.sns.map(n=>(devBySn(n)||[])[1]).join(' | '),s.from,s.to]));
+  const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='siu-students.csv';document.body.appendChild(a);a.click();a.remove();
+}
+if(!API_URL) $('#cfgwarn').classList.remove('hide');
+render();
+</script>
+</body>
+</html>
